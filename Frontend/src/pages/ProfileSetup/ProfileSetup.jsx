@@ -2,8 +2,18 @@ import { Link, useNavigate } from "react-router";
 import { useState } from "react";
 import Navbar from "../../components/common/Navbar";
 
+const BRANCH_LABELS = {
+  GCS: "Computer Science & Engineering",
+  ECE: "Electronics & Communication Engineering",
+  GEE: "Electrical Engineering",
+  ME: "Mechanical Engineering",
+  FoodTechnology: "Food Technology",
+};
+
 function ProfileSetup() {
   // this part will be for the integration  of the frontend and the backend of the profile setup page
+
+
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
@@ -137,17 +147,17 @@ function ProfileSetup() {
                       Select branch
                     </option>
 
-                    <option value="cse">Computer Science & Engineering</option>
+                    <option value="GCS">Computer Science & Engineering</option>
 
-                    <option value="ece">
+                    <option value="ECE">
                       Electronics & Communication Engineering
                     </option>
 
-                    <option value="ee">Electrical Engineering</option>
+                    <option value="GEE">Electrical Engineering</option>
 
-                    <option value="me">Mechanical Engineering</option>
+                    <option value="ME">Mechanical Engineering</option>
 
-                    <option value="ce">Civil Engineering</option>
+                    <option value=" FoodTechnology">Food Technology</option>
                   </select>
                 </div>
 

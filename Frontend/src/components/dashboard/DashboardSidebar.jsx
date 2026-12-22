@@ -17,6 +17,7 @@ function DashboardSidebar({
   isMobileOpen,
   setIsMobileOpen,
 }) {
+  // the down paper notice section this will handle the notices like exam dates, seating plan, holidays and announcements
   const notices = [
     {
       label: "Exam Dates",
@@ -43,15 +44,13 @@ function DashboardSidebar({
 
   return (
     <>
-      {/* Mobile backdrop */}
-      {isMobileOpen && (
-        <button
-          type="button"
+      {/* Mobile backdrop  did not found any use of this over the ui so commenting it will revist it */}
+      {/* {isMobileOpen && (
+        <button type="button"
           onClick={() => setIsMobileOpen(false)}
           className="fixed inset-0 top-16 z-40 bg-black/40 lg:hidden"
-          aria-label="Close sidebar"
-        />
-      )}
+          aria-label="Close sidebar">where is this button bro locate it </button>
+      )} */}
 
       <aside
         className={`
@@ -62,9 +61,7 @@ function DashboardSidebar({
           bg-white
           dark:border-slate-800
           dark:bg-slate-950
-
           w-[min(260px,52vw)]
-
           transform
           transition-all
           duration-300
@@ -92,8 +89,7 @@ function DashboardSidebar({
               </span>
             )}
           </div>
-
-          {/* Desktop collapse button */}
+          {/* Desktop collapse button that right and left pointed arrows  */}
           <button
             type="button"
             onClick={() => setIsCollapsed((current) => !current)}
@@ -123,7 +119,7 @@ function DashboardSidebar({
             )}
           </button>
 
-          {/* Mobile close */}
+          {/* Mobile close that cross */}
           <button
             type="button"
             onClick={() => setIsMobileOpen(false)}
@@ -148,10 +144,11 @@ function DashboardSidebar({
           </button>
         </div>
 
-        {/* Content */}
+        {/* Content of the sidebar only that is subjects and the the notice section in the sidebar */}
         <div className="min-h-0 flex-1 overflow-y-auto px-3 py-5">
           {/* Subjects */}
           <section>
+            {/* heading only  when the sidebar is not collapsed*/}
             {!isCollapsed && (
               <p className="mb-3 px-2 text-[11px] font-semibold tracking-wider text-slate-400">
                 MY SUBJECTS
@@ -159,9 +156,15 @@ function DashboardSidebar({
             )}
 
             <div className="space-y-1">
+              {/* if there is no subjects*/}
+              {subjects.length === 0 && !isCollapsed && (
+                <p className="px-2 text-xs text-slate-400">
+                  No subjects available.
+                </p>
+              )}
               {subjects.map((subject) => {
-                const isSelected = selectedSubject.code === subject.code;
-
+                // this isselected subject is used to check whether the subject is selected or not and then we can apply the styles accordingly
+                const isSelected = selectedSubject?.code === subject.code;
                 return (
                   <button
                     key={subject.code}
@@ -191,11 +194,11 @@ function DashboardSidebar({
                       </span>
                     ) : (
                       <>
-                        <BookOpen
+                        {/* <BookOpen
                           size={17}
                           strokeWidth={1.8}
                           className="shrink-0"
-                        />
+                        /> */}
 
                         <div className="min-w-0 text-left">
                           <p className="truncate text-sm font-medium">
@@ -215,7 +218,7 @@ function DashboardSidebar({
           </section>
 
           {/* Notices */}
-          <section className="mt-8">
+          {/* <section className="mt-8">
             {!isCollapsed && (
               <p className="mb-3 px-2 text-[11px] font-semibold tracking-wider text-slate-400">
                 NOTICES
@@ -253,7 +256,7 @@ function DashboardSidebar({
                 </button>
               ))}
             </div>
-          </section>
+          </section> */}
         </div>
       </aside>
     </>

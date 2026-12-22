@@ -105,19 +105,12 @@ function Paper() {
   ];
 
   const [selectedPaper, setSelectedPaper] = useState(papers[0]);
-
-  const [isSidebarCollapsed, setIsSidebarCollapsed] =
-    useState(false);
-
-  const [importantQuestions, setImportantQuestions] =
-    useState([]);
-
-  const [aiMode, setAiMode] = useState(null);
-  const [selectedQuestion, setSelectedQuestion] =
-    useState(null);
-
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [importantQuestions, setImportantQuestions] = useState([]);
+  const [selectedQuestion, setSelectedQuestion] =useState(null);
   const [aiInput, setAiInput] = useState("");
   const [messages, setMessages] = useState([]);
+  const [aiMode, setAiMode] = useState(null);
 
   const toggleImportant = (question) => {
     setImportantQuestions((current) => {
@@ -134,7 +127,7 @@ function Paper() {
       return [...current, question];
     });
   };
-
+  // this will open the AI chat for a specific question and set the mode to "question"
   const openQuestionAI = (question) => {
     setSelectedQuestion(question);
     setAiMode("question");
@@ -142,6 +135,7 @@ function Paper() {
     setAiInput("");
   };
 
+  // this will open the AI chat for the entire paper and set the mode to "paper"
   const openPaperAI = () => {
     setSelectedQuestion(null);
     setAiMode("paper");
@@ -149,6 +143,7 @@ function Paper() {
     setAiInput("");
   };
 
+  // this will close the AI chat and reset all related states
   const closeAI = () => {
     setAiMode(null);
     setSelectedQuestion(null);
@@ -188,6 +183,7 @@ function Paper() {
   };
 
   return (
+    // here we are not using the applayout coorectly and the page is also not responsive 
     <AppLayout
       variant="paper"
       hasSidebar={false}
@@ -213,18 +209,19 @@ function Paper() {
         `}
       >
         <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
-          {/* Back */}
-          <button
+          {/* Back  initially this back button not making sense to me so hiding it */}
+          {/* <button
             type="button"
             onClick={() => window.history.back()}
             className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
           >
             <ChevronLeft size={16} />
             Back
-          </button>
+          </button> */}
 
           {/* Paper Header */}
           <section className="border-b border-slate-200 pb-7 dark:border-slate-800">
+            {/* subject code */}
             <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
               {selectedPaper.subjectCode}
             </p>

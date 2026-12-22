@@ -120,7 +120,7 @@ export const getMySubject = async(req,res)=>{
         {
             return res.status(404).json({
                 success:false,
-                message:"Curriculum not found "
+                message:"Curriculum not found for this profile "
             });
         }
 

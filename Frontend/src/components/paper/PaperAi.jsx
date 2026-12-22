@@ -23,20 +23,20 @@ function PaperAI({
       <button
         type="button"
         onClick={onClose}
-        className="fixed inset-0 top-16 z-[60] bg-black/30"
+        className="fixed inset-0 top-16 z-60 bg-black/30"
         aria-label="Close AI assistant"
       />
 
       <aside
          className="fixed
         right-2
-        top-[4.5rem]
-        z-[70]
+        top-18
+        z-70
 
         flex
         h-[calc(100dvh-5rem)]
         w-[min(260px,52vw)]
-        max-w-[360px]
+        max-w-90
         flex-col
 
         overflow-hidden
@@ -50,16 +50,16 @@ function PaperAI({
         dark:bg-slate-950
 
         sm:right-4
-        sm:top-[4.5rem]
+        sm:top-18
         sm:h-[calc(100dvh-5.5rem)]
-        sm:w-[380px]
-        sm:max-w-[380px]
+        sm:w-95
+        sm:max-w-95
 
         lg:right-6
-        lg:top-[4.5rem]
+        lg:top-18
         lg:h-[calc(100dvh-5.5rem)]
-        lg:w-[420px]
-        lg:max-w-[420px]
+        lg:w-105
+        lg:max-w-105
       "
       >
         {/* Header */}
@@ -114,7 +114,7 @@ function PaperAI({
                     py-2.5
                     text-sm
                     leading-5
-                    break-words
+                    wrap-break-word
 
                     ${
                       message.role === "user"

@@ -8,15 +8,15 @@ function DashboardNavbar({
   hasSidebar = false,
   onMenuClick,
 }) {
+  // theme context
   const { theme, toggleTheme } = useTheme();
-
   const showSearch = variant !== "profile";
   const showProfile = variant === "dashboard";
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
       <div className="flex h-16 items-center gap-3 px-4 sm:px-6">
-        {/* Mobile sidebar button */}
+        {/* here the only function of the hassidebar is to check whether the layout has sidebar or not so that we can adjust the navbar accordingly and have menu option that is three line on small screen like the phone  */}
         {hasSidebar && (
           <button
             type="button"

@@ -155,7 +155,7 @@ export const getQuestionPapers = async(req,res) =>{
         }
         if(examYear)
         {
-            filter.examYear;
+            filter.examYear = examYear;
         }
         // now if still filter is empty then we need to return the error else find the questionpaper model based on the filter and return all the related data 
         const questionPapers = await QuestionPaper.find(filter)

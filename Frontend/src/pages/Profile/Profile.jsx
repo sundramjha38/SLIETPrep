@@ -7,11 +7,11 @@ import { useNavigate } from "react-router";
 
 const DEGREE_LABELS = { degree: "B.Tech", diploma: "Diploma" };
 const BRANCH_LABELS = {
-  cse: "Computer Science & Engineering",
-  ece: "Electronics & Communication Engineering",
-  ee: "Electrical Engineering",
-  me: "Mechanical Engineering",
-  ce: "Civil Engineering",
+  GCS: "Computer Science & Engineering",
+  ECE: "Electronics & Communication Engineering",
+  GEE: "Electrical Engineering",
+  ME: "Mechanical Engineering",
+  FoodTechnology: "Food Technology",
 };
 
 const SEMESTER_LABELS = {
@@ -335,11 +335,11 @@ function Profile() {
                     onChange={handleChange}
                     className="mt-2 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                   >
-                    <option value="cse">Computer Science & Engineering</option>
-                    <option value="ee">Electrical Engineering</option>
-                    <option value="me">Mechanical Engineering</option>
-                    <option value="ce">Civil Engineering</option>
-                    <option value="ece">
+                    <option value="GCS">Computer Science & Engineering</option>
+                    <option value="GEE">Electrical Engineering</option>
+                    <option value="ME">Mechanical Engineering</option>
+                    <option value=" FoodTechnology">Food Technology</option>
+                    <option value="ECE">
                       Electronics & Communication Engineering
                     </option>
                   </select>

@@ -93,13 +93,11 @@ function PaperSidebar({
                   items-center
                   rounded-lg
                   transition-colors
-
                   ${
                     isSelected
                       ? "bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-400"
                       : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
                   }
-
                   ${
                     isCollapsed
                       ? "justify-center px-2 py-3"
