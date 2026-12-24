@@ -15,7 +15,7 @@ function DashboardNavbar({
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
-      <div className="flex h-16 items-center gap-3 px-4 sm:px-6">
+      <div className="flex h-16 min-w-0 items-center gap-2 px-2 sm:gap-3 sm:px-6">
         {/* here the only function of the hassidebar is to check whether the layout has sidebar or not so that we can adjust the navbar accordingly and have menu option that is three line on small screen like the phone  */}
         {hasSidebar && (
           <button
@@ -31,24 +31,25 @@ function DashboardNavbar({
         {/* Logo */}
         <Link
           to="/dashboard"
-          className="shrink-0 text-lg font-bold tracking-tight text-slate-900 dark:text-white"
+          className="shrink-0 text-base font-bold tracking-tight text-slate-900 sm:text-lg dark:text-white"
         >
           SLIETPrep
         </Link>
 
         {/* Search */}
         {showSearch && (
-          <div className="relative ml-auto w-full max-w-md">
+          <div className="relative ml-auto min-w-0 flex-1 max-w-md">
             <Search
               size={17}
               strokeWidth={1.8}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute left-3 top-1/2 hidden -translate-y-1/2 text-slate-400 min-[420px]:block"
             />
 
             <input
               type="text"
               placeholder="Search questions, papers..."
-              className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-blue-500 dark:focus:bg-slate-900"
+              aria-label="Search questions and papers"
+              className="h-9 w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50 px-2 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white min-[420px]:pl-9 min-[420px]:pr-3 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-blue-500 dark:focus:bg-slate-900"
             />
           </div>
         )}

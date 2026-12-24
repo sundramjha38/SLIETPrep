@@ -31,12 +31,12 @@ function PaperAI({
          className="fixed
         right-2
         top-18
+        bottom-2
         z-70
 
         flex
-        h-[calc(100dvh-5rem)]
-        w-[min(260px,52vw)]
-        max-w-90
+        w-[min(380px,calc(100vw-1rem))]
+        min-w-0
         flex-col
 
         overflow-hidden
@@ -51,19 +51,19 @@ function PaperAI({
 
         sm:right-4
         sm:top-18
-        sm:h-[calc(100dvh-5.5rem)]
+        sm:bottom-4
         sm:w-95
         sm:max-w-95
 
         lg:right-6
         lg:top-18
-        lg:h-[calc(100dvh-5.5rem)]
+        lg:bottom-4
         lg:w-105
         lg:max-w-105
       "
       >
         {/* Header */}
-        <div className="flex shrink-0 items-center justify-between border-b border-slate-200 px-4 py-4 dark:border-slate-800">
+        <div className="flex shrink-0 items-center justify-between border-b border-slate-200 px-3 py-3 dark:border-slate-800 sm:px-4 sm:py-4">
           <div className="min-w-0">
             <h2 className="truncate text-sm font-semibold text-slate-900 dark:text-white">
               {title}
@@ -85,10 +85,10 @@ function PaperAI({
         </div>
 
         {/* Messages */}
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-5">
+        <div className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-3 py-4 sm:px-4 sm:py-5">
           {messages.length === 0 ? (
-            <div className="flex h-full items-center justify-center text-center">
-              <div className="max-w-xs">
+            <div className="flex min-h-full items-center justify-center text-center">
+              <div className="min-w-0 max-w-xs wrap-anywhere">
                 <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
                   {mode === "question"
                     ? "Ask about this question"
@@ -114,7 +114,7 @@ function PaperAI({
                     py-2.5
                     text-sm
                     leading-5
-                    wrap-break-word
+                    wrap-anywhere
 
                     ${
                       message.role === "user"
@@ -138,7 +138,7 @@ function PaperAI({
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask something..."
-              className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-blue-500 dark:focus:bg-slate-900"
+              className="h-10 min-w-0 flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-blue-500 dark:focus:bg-slate-900"
             />
 
             <button

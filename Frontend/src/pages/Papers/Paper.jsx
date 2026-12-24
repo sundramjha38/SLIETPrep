@@ -18,48 +18,68 @@ function Paper() {
    * with API data later.
    */
 
-  const papers = [
-    {
-      id: "paper-2025-minor1",
-      year: 2025,
-      examType: "Minor 1",
-      subjectCode: "ESME-401",
-      subjectName: "Engineering Mechanics",
-      paperSetter: "Department of Mechanical Engineering",
-      totalMarks: 20,
-      duration: "1 Hour",
-    },
-    {
-      id: "paper-2024-minor1",
-      year: 2024,
-      examType: "Minor 1",
-      subjectCode: "ESME-401",
-      subjectName: "Engineering Mechanics",
-      paperSetter: "Department of Mechanical Engineering",
-      totalMarks: 20,
-      duration: "1 Hour",
-    },
-    {
-      id: "paper-2023-minor1",
-      year: 2023,
-      examType: "Minor 1",
-      subjectCode: "ESME-401",
-      subjectName: "Engineering Mechanics",
-      paperSetter: "Department of Mechanical Engineering",
-      totalMarks: 20,
-      duration: "1 Hour",
-    },
-    {
-      id: "paper-2022-minor1",
-      year: 2022,
-      examType: "Minor 1",
-      subjectCode: "ESME-401",
-      subjectName: "Engineering Mechanics",
-      paperSetter: "Department of Mechanical Engineering",
-      totalMarks: 20,
-      duration: "1 Hour",
-    },
-  ];
+  // we will use the map  function to genrate other paper list as we need 4 paper in each exam type for frontend ui testing later that will be replaced by the backend api data 
+
+  const examTypes = ["Minor 1", "Minor 2", "Major"];
+  const years = [2025, 2024, 2023, 2022];
+
+  const papers =  examTypes.flatMap((examType) =>
+    years.map((year) => ({
+    id: `paper-${year}-${examType.toLowerCase().replace(" ", "")}`,
+    year: year,
+    examType: examType,
+    subjectCode: "ESME-401",
+    subjectName: "Engineering Mechanics",
+    paperSetter: "Department of Mechanical Engineering",
+    totalMarks: examType === "Major" ? 50 : 20,
+    duration: examType === "Major" ? "3 Hours" : "1 Hour",
+    }))
+  );
+  // now this paper has 12 papers in total 4 papers for each exam type and we can use this data to test the frontend ui and later we will replace this with the backend api data
+
+
+  // const papers = [
+  //   {
+  //     id: "paper-2025-minor1",
+  //     year: 2025,
+  //     examType: "Minor 1",
+  //     subjectCode: "ESME-401",
+  //     subjectName: "Engineering Mechanics",
+  //     paperSetter: "Department of Mechanical Engineering",
+  //     totalMarks: 20,
+  //     duration: "1 Hour",
+  //   },
+  //   {
+  //     id: "paper-2024-minor1",
+  //     year: 2024,
+  //     examType: "Minor 1",
+  //     subjectCode: "ESME-401",
+  //     subjectName: "Engineering Mechanics",
+  //     paperSetter: "Department of Mechanical Engineering",
+  //     totalMarks: 20,
+  //     duration: "1 Hour",
+  //   },
+  //   {
+  //     id: "paper-2023-minor1",
+  //     year: 2023,
+  //     examType: "Minor 1",
+  //     subjectCode: "ESME-401",
+  //     subjectName: "Engineering Mechanics",
+  //     paperSetter: "Department of Mechanical Engineering",
+  //     totalMarks: 20,
+  //     duration: "1 Hour",
+  //   },
+  //   {
+  //     id: "paper-2022-minor1",
+  //     year: 2022,
+  //     examType: "Minor 1",
+  //     subjectCode: "ESME-401",
+  //     subjectName: "Engineering Mechanics",
+  //     paperSetter: "Department of Mechanical Engineering",
+  //     totalMarks: 20,
+  //     duration: "1 Hour",
+  //   },
+  // ];
 
   const questions = [
     {
@@ -106,11 +126,34 @@ function Paper() {
 
   const [selectedPaper, setSelectedPaper] = useState(papers[0]);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const[isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [importantQuestions, setImportantQuestions] = useState([]);
   const [selectedQuestion, setSelectedQuestion] =useState(null);
   const [aiInput, setAiInput] = useState("");
   const [messages, setMessages] = useState([]);
   const [aiMode, setAiMode] = useState(null);
+
+  // states for expanding and collapsing the exam type and year sections in the sidebar
+   const [expandedCategories, setExpandedCategories] = useState([
+    "Minor 1",
+    "Minor 2",
+    "Major",
+   ]);
+
+  //  function to toggle the expanded state of a category in the sidebar
+  const toggleCategory = (examType) =>{
+    setExpandedCategories((current)=>{
+      if(current.includes(examType))
+      {
+        return current.filter((item)=>item!==examType);
+      }
+      return [...current , examType];
+    })
+  }
+  const handlePaperChange = (paper) => {
+    setSelectedPaper(paper);
+   setExpandedCategories([paper.examType]);
+  }
 
   const toggleImportant = (question) => {
     setImportantQuestions((current) => {
@@ -186,29 +229,35 @@ function Paper() {
     // here we are not using the applayout coorectly and the page is also not responsive 
     <AppLayout
       variant="paper"
-      hasSidebar={false}
+      hasSidebar={true}
+      onMenuClick={() => setIsMobileSidebarOpen(current => !current)}
     >
       {/* Paper Sidebar */}
       <PaperSidebar
         papers={papers}
         selectedPaper={selectedPaper}
-        onPaperChange={setSelectedPaper}
+        onPaperChange={handlePaperChange}
         importantQuestions={importantQuestions}
         onQuestionSelect={handleQuestionSelect}
         isCollapsed={isSidebarCollapsed}
         setIsCollapsed={setIsSidebarCollapsed}
+        isMobileOpen={isMobileSidebarOpen}
+        setIsMobileOpen={setIsMobileSidebarOpen}
+        expandedCategories={expandedCategories}
+        onCategoryToggle={toggleCategory}
       />
 
       {/* Main Content */}
-      <main
+      <div
         className={`
-          min-h-[calc(100vh-4rem)]
+          min-h-[calc(100dvh-4rem)]
+          min-w-0
           transition-[margin]
           duration-300
           ${isSidebarCollapsed ? "lg:ml-20" : "lg:ml-64"}
         `}
       >
-        <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full min-w-0 max-w-4xl px-3 py-6 sm:px-6 sm:py-8 lg:px-8">
           {/* Back  initially this back button not making sense to me so hiding it */}
           {/* <button
             type="button"
@@ -226,9 +275,9 @@ function Paper() {
               {selectedPaper.subjectCode}
             </p>
 
-            <div className="mt-1 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <div className="mt-1 flex min-w-0 flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div className="min-w-0">
+                <h1 className="wrap-anywhere text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                   {selectedPaper.subjectName}
                 </h1>
 
@@ -240,20 +289,20 @@ function Paper() {
               <button
                 type="button"
                 onClick={openPaperAI}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+                className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-blue-600 sm:w-auto px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
               >
                 <MessageCircle size={16} />
                 Chat with Paper
               </button>
             </div>
 
-            <div className="mt-6 grid grid-cols-2 gap-5 sm:grid-cols-3">
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5">
               <div>
                 <p className="text-xs font-medium text-slate-400">
                   Total Marks
                 </p>
 
-                <p className="mt-1 text-sm font-medium text-slate-900 dark:text-white">
+                <p className="mt-1 wrap-anywhere text-sm font-medium text-slate-900 dark:text-white">
                   {selectedPaper.totalMarks}
                 </p>
               </div>
@@ -263,7 +312,7 @@ function Paper() {
                   Duration
                 </p>
 
-                <p className="mt-1 text-sm font-medium text-slate-900 dark:text-white">
+                <p className="mt-1 wrap-anywhere text-sm font-medium text-slate-900 dark:text-white">
                   {selectedPaper.duration}
                 </p>
               </div>
@@ -273,7 +322,7 @@ function Paper() {
                   Paper Setter
                 </p>
 
-                <p className="mt-1 text-sm font-medium text-slate-900 dark:text-white">
+                <p className="mt-1 wrap-anywhere text-sm font-medium text-slate-900 dark:text-white">
                   {selectedPaper.paperSetter}
                 </p>
               </div>
@@ -317,7 +366,7 @@ function Paper() {
             </button>
           </section>
         </div>
-      </main>
+      </div>
 
       {/* AI */}
       {aiMode && (
